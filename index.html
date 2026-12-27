@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BM APP</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;font-weight:600;min-height:100vh;color:#111827;background:radial-gradient(circle at 50% 0,#c7d9ff,transparent 420px),linear-gradient(#eef3ff,#fbfcff 60%,#eef2fc)}
+main{max-width:460px;margin:auto;padding:24px 20px 120px;text-align:center}
+.box{background:linear-gradient(160deg,#fff,#f7f9ff);border:1px solid #d9e3fb;border-radius:26px;box-shadow:inset 0 1px 0 #fff,0 18px 40px #1e3a8a1a}
+header,.bar{background:#ffffffd9;backdrop-filter:blur(14px)}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:40px}
+.logo{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#2563eb,#132a6b);box-shadow:0 0 0 2px #f0c455;display:grid;place-items:center;color:#ffe39a;font-weight:800;font-size:16px}
+.pill{margin-left:auto;font-size:13px;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:20px;padding:6px 14px}
+.pill::before{content:"●";color:#6ee7b7;margin-right:6px}
+.hero{position:relative;margin-top:24px;padding:32px 24px 28px;border:2px solid transparent;background:linear-gradient(#fff,#f8faff) padding-box,linear-gradient(160deg,#f5cf6b,#bfd2ff 35%,#dbe6ff 65%,#e9b949) border-box}
+.badge{width:108px;height:108px;margin:auto;border:3px solid #f0c455;border-radius:28px;display:grid;place-content:center;gap:4px;background:linear-gradient(145deg,#2563eb,#132a6b);color:#ffe39a;box-shadow:0 0 0 6px #f0c45526,0 18px 34px #132a6b55;font-size:11px;font-weight:700;letter-spacing:3px;animation:float 3s ease-in-out infinite}
+.badge span{font-size:36px;font-weight:800;letter-spacing:0}
+h1{font-size:40px;font-weight:800;letter-spacing:-.5px;margin:28px 0 12px;background:linear-gradient(180deg,#2f6bea,#122864);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#a87710;font-weight:700;font-size:13px;letter-spacing:3px}
+.sub::after{content:"";display:block;width:56px;height:3px;margin:12px auto 0;border-radius:3px;background:linear-gradient(90deg,#f7d77e,#c99220)}
+.hero p,.feat p,dialog p{font-weight:500}
+.hero .desc{color:#4b5563;line-height:1.6;margin:16px 0 26px}
+.btn{position:relative;overflow:hidden;cursor:pointer;font:700 17px Poppins,sans-serif;letter-spacing:.4px;color:#fff;background:linear-gradient(180deg,#4a8bff,#1d4ed8 60%,#1a3fb0);border:1px solid #ffffff55;border-radius:18px;padding:20px;box-shadow:0 7px 0 #173a9e,0 16px 28px #2563eb66;transition:transform .1s,box-shadow .1s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);animation:shine 2.6s infinite}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 #173a9e,0 5px 10px #2563eb55}
+.wide{width:100%;margin-bottom:8px;animation:pulse 1.8s ease-in-out infinite}
+.wide:active{animation:none}
+.hint{font-size:12px;color:#6b7280;margin-top:12px}
+.feat{display:flex;gap:18px;align-items:center;text-align:left;padding:26px 22px;margin-top:20px;box-shadow:0 5px 0 #d5e0fa,0 16px 30px #1e3a8a1a}
+.feat i{flex:none;width:60px;height:60px;border-radius:16px;background:linear-gradient(145deg,#2563eb,#132a6b);border:1px solid #f0c455;display:grid;place-items:center;font-style:normal;font-size:26px;color:#ffe39a;filter:drop-shadow(0 6px 8px #132a6b33)}
+.feat p{color:#4b5563;font-size:14px;line-height:1.5;margin-top:4px}
+.steps{margin-top:28px;padding:26px 22px;text-align:left}
+.steps h3{text-align:center;color:#1e3a8a;font-size:20px}
+.steps ol{list-style:none;padding:0;counter-reset:n;margin:16px 0 22px}
+.steps li{counter-increment:n;display:flex;gap:14px;align-items:center;margin:12px 0;font-weight:500}
+.steps li::before{content:counter(n);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#ffe39a;background:linear-gradient(145deg,#2563eb,#132a6b)}
+footer{margin-top:34px;font-size:13px;color:#6b7280;line-height:2.4}
+.link{background:none;border:0;color:#2563eb;font:600 14px Poppins,sans-serif;margin:0 20px;cursor:pointer}
+.bar{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:432px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;text-align:left}
+.bar small{display:block;color:#2563eb}
+.bar .btn{padding:14px 22px;border-radius:14px;font-size:15px}
+dialog{margin:auto;width:calc(100% - 64px);max-width:400px;border:1px solid #cfdefa;border-radius:28px;padding:30px 26px;color:#4b5563;line-height:1.6}
+dialog::backdrop{background:#1e293b99;backdrop-filter:blur(8px)}
+dialog h2{color:#1d4ed8;font-size:22px;margin-bottom:12px}
+.close{width:100%;margin-top:22px;padding:15px;border-radius:14px;border:1px solid #dbe4f0;background:#f1f5f9;font:700 15px Poppins,sans-serif;cursor:pointer}
+#launch{text-align:center}
+.track{height:8px;background:#eff6ff;border-radius:8px;margin-top:22px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.btn:focus-visible,.link:focus-visible,.close:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+@keyframes shine{40%,100%{left:130%}}
+@keyframes pulse{50%{scale:1.035}}
+@keyframes float{50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+.logo svg{width:30px;height:30px}
+.badge{position:relative;overflow:hidden;width:116px;height:116px;place-content:center;border-radius:34px;background:radial-gradient(circle at 30% 20%,#4f8bff,#1d3f9e 45%,#0b1a4a)}
+.badge svg{width:78px;height:78px;filter:drop-shadow(0 4px 3px #0008)}
+.badge::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:35%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:shine 3s infinite}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="66" y2="66"><stop offset="0" stop-color="#fff6cc"/><stop offset=".5" stop-color="#ffd35a"/><stop offset="1" stop-color="#d99a1c"/></linearGradient></defs>
+  <symbol id="bm" viewBox="0 0 66 66"><path fill="url(#gold)" d="M19 20L16 4L26 11L33 1L40 11L50 4L47 20Z"/><path fill="none" stroke="url(#gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" d="M8 29V61H18C30 61 30 45 18 45H8M18 45C28 45 28 29 17 29H8M37 61V29L48 47L59 29V61"/></symbol>
+</svg>
+<main>
+  <header class="box"><div class="logo"><svg viewBox="0 0 66 66" role="img" aria-label="BM"><use href="#bm"/></svg></div><b class="name"></b><span class="pill">Direct Portal</span></header>
+
+  <section class="box hero">
+    <div class="badge"><svg viewBox="0 0 66 66" role="img" aria-label="BM"><use href="#bm"/></svg></div>
+    <h1 class="name"></h1>
+    <p class="sub">ROYAL MOBILE EXPERIENCE</p>
+    <p class="desc">Built for speed and clarity. Tap below to open <span class="name"></span> on your device.</p>
+    <button class="btn wide go">OPEN APP NOW →</button>
+    <p class="hint">Tap the button, the app page opens in a moment</p>
+  </section>
+
+  <div class="box feat"><i>⚡</i><div><b>Ultra-Fast Access</b><p>A light interface that loads quickly on mobile data.</p></div></div>
+  <div class="box feat"><i>🛡</i><div><b>Simple Navigation</b><p>Clean screens with clear user guidelines.</p></div></div>
+  <div class="box feat"><i>📱</i><div><b>Mobile-First Control</b><p>Designed for smooth one-handed browsing.</p></div></div>
+
+  <div class="box steps"><h3>How to start</h3><ol><li>Tap <b>Open App Now</b></li><li>Wait while it connects</li><li>Continue on the app page</li></ol><button class="btn wide go">OPEN APP NOW →</button></div>
+
+  <footer>
+    <button class="link" onclick="privacy.showModal()">Privacy Policy</button>
+    <button class="link" onclick="terms.showModal()">Terms of Use</button>
+    <p>© 2026 <span class="name"></span>. All rights reserved.</p>
+  </footer>
+</main>
+
+<div class="box bar"><div><b class="name"></b><small>Ready to launch</small></div><button class="btn go">Open App →</button></div>
+
+<dialog id="privacy"><h2>Privacy Policy</h2><p>We respect user privacy. Standard page view and click data may be used to improve speed and user experience.</p><form method="dialog"><button class="close">Close</button></form></dialog>
+<dialog id="terms"><h2>Terms of Use</h2><p>This page gives general information and mobile navigation. Please review linked content independently.</p><form method="dialog"><button class="close">Close</button></form></dialog>
+<dialog id="launch"><h2>Launching <span class="name"></span></h2><p>Connecting...</p><div class="track"><div id="fill"></div></div><form method="dialog"><button class="close">Cancel</button></form></dialog>
+
+<script>
+  // ===== YAHAN APNA NAAM AUR URL DALO =====
+  const APP_NAME = "BM APP";
+  const APP_LINK = "https://bharatmatkaoriginal.com/downloads/BharatMatka.apk";   // <-- https://bharatmatkaoriginal.com/downloads/BharatMatka.apk
+  // ========================================
+
+  document.title = APP_NAME;
+  document.querySelectorAll(".name").forEach(e => e.textContent = APP_NAME);
+
+  let timer;
+  document.querySelectorAll(".go").forEach(b => b.onclick = () => {
+    let p = 0;
+    fill.style.width = "0";
+    launch.showModal();
+    clearInterval(timer);
+    timer = setInterval(() => {
+      fill.style.width = (p += 4) + "%";
+      if (p >= 100) { clearInterval(timer); location.href = APP_LINK; }
+    }, 80);
+  });
+  launch.addEventListener("close", () => clearInterval(timer));
+</script>
+</body>
+</html>
